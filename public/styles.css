@@ -1,44 +1,125 @@
-body {
-    font-family: Arial, sans-serif;
+* {
     margin: 0;
     padding: 0;
-    color: #333;
-    background-color: #f4f4f4;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #202b3c;
+    line-height: 1.7;
 }
 
 header {
-    background-color: #007BFF;
-    color: #fff;
-    padding: 1rem 0;
-    text-align: center;
+    background: #10243e;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+nav {
+    margin-top: 15px;
 }
 
 nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
     list-style: none;
-    padding: 0;
 }
 
-nav ul li {
-    display: inline;
-    margin-right: 1rem;
-}
-
-nav ul li a {
-    color: #fff;
+nav a {
+    color: white;
     text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #48c6ef;
+}
+
+.hero {
+    background: linear-gradient(120deg, #10243e, #176b87);
+    color: white;
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 25px;
+    color: #10243e;
+}
+
+.articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.article-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.article-card h3 {
+    color: #176b87;
+    margin-bottom: 12px;
 }
 
 section {
-    padding: 2rem 0;
-    background-color: #fff;
+    margin-bottom: 45px;
+}
+
+.ad-container {
+    max-width: 1000px;
+    min-height: 100px;
+    margin: 30px auto;
+    padding: 15px;
+    text-align: center;
 }
 
 footer {
-    background-color: #007BFF;
-    color: #fff;
+    background: #10243e;
+    color: white;
     text-align: center;
-    padding: 1rem 0;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+    padding: 30px 15px;
+}
+
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
 }
