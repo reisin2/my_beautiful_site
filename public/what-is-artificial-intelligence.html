@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How AI Actually Learns | My Awesome Website</title>
+
+    <meta name="description" content="Learn how artificial intelligence learns from examples through a practical spam-detection experiment. Explore training data, predictions, mistakes and model testing.">
+
+    <meta name="author" content="My Awesome Website">
+
+    <meta property="og:title" content="How AI Actually Learns">
+    <meta property="og:description" content="A practical lesson showing how machine learning turns examples into predictions.">
+    <meta property="og:type" content="article">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-content">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🌐</span>
+            <div>
+                <h1>MY AWESOME WEBSITE</h1>
+                <p>Technology • Science • Education</p>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="index.html#technology">Technology</a>
+            <a href="index.html#science">Science</a>
+            <a href="index.html#education">Education</a>
+            <a href="index.html#opportunities">Opportunities</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <p class="eyebrow">TECHNOLOGY • PRACTICAL LEARNING</p>
+
+        <h2>How AI Actually <span>Learns</span></h2>
+
+        <p>
+            From ordinary examples to intelligent predictions:
+            discover what happens behind the scenes when a
+            machine-learning system learns.
+        </p>
+
+    </div>
+</section>
+
+<section class="content-section">
+
+<div style="max-width:850px; margin:auto;">
+
+    <p class="section-label">UNDERSTANDING MACHINE LEARNING</p>
+
+    <p><strong>Published:</strong> December 27, 2026</p>
+
+    <h2>The mystery behind an AI prediction</h2>
+
+    <p>
+        Imagine receiving an email that says:
+        "Congratulations! You have won a prize. Click here
+        immediately to claim your reward."
+    </p>
+
+    <p>
+        Your email application places it in the spam folder.
+        A different message from your lecturer, employer or
+        bank arrives safely in your inbox.
+    </p>
+
+    <p>
+        How does a computer distinguish between these messages?
+        Nobody has manually written a separate instruction for
+        every possible email that could ever exist.
+    </p>
+
+    <p>
+        One way to solve this problem is through machine learning.
+        Instead of programming every individual decision, a
+        developer can provide a system with examples and allow
+        it to learn patterns that help distinguish between
+        different categories.
+    </p>
+
+    <p>
+        This article takes you through a simplified experiment
+        to understand that process. By the end, you should be
+        able to explain not only how a model makes predictions,
+        but also how to recognize when those predictions
+        should not be trusted.
+    </p>
+
+    <h2>1. Start with a problem, not an algorithm</h2>
+
+    <p>
+        Before building an AI system, we need to identify
+        the problem we want it to solve.
+    </p>
+
+    <p>
+        For our experiment, the problem is simple:
+        determine whether an incoming email is spam
+        or legitimate.
+    </p>
+
+    <p>
+        This is a classification problem because the system
+        must assign an item to one of two categories.
+    </p>
+
+    <p>
+        The categories are:
+    </p>
+[27/12/2026 16:32] Jim: <ul>
+        <li><strong>Spam:</strong> Unwanted or potentially deceptive messages.</li>
+        <li><strong>Legitimate:</strong> Ordinary messages that belong in the inbox.</li>
+    </ul>
+
+    <p>
+        Notice something important: we have defined what
+        success should look like before choosing a model.
+        Without a clearly defined problem, even a technically
+        impressive AI system may solve the wrong thing.
+    </p>
+
+    <h2>2. Give the computer examples</h2>
+
+    <p>
+        A machine-learning system needs information from
+        which it can identify useful patterns. This
+        information is called training data.
+    </p>
+
+    <p>
+        Imagine that we collect examples of emails and
+        label each one according to its category.
+    </p>
+
+    <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; margin:20px 0;">
+        <thead>
+            <tr style="background:#10243e; color:white;">
+                <th style="padding:12px; text-align:left;">Example message</th>
+                <th style="padding:12px; text-align:left;">Correct label</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Claim your free prize immediately!
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Spam</td>
+            </tr>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Your university timetable is available.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Legitimate</td>
+            </tr>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Urgent! You have been selected for a reward.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Spam</td>
+            </tr>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Please attend tomorrow's research meeting.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Legitimate</td>
+            </tr>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Verify your account to receive your reward.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Spam</td>
+            </tr>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Your examination results have been released.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Legitimate</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p>
+        The labels are important because they tell the learning
+        system what the correct category was for each example.
+        In machine learning, this is an example of supervised
+        learning.
+    </p>
+
+    <p>
+        The system can examine the messages and look for
+        characteristics that may help distinguish spam
+        from legitimate communication.
+    </p>
+
+    <h2>3. What does the computer actually learn?</h2>
+
+    <p>
+        Consider the first message:
+        "Claim your free prize immediately!"
+    </p>
+
+    <p>
+        A system might examine several characteristics:
+    </p>
+
+    <ul>
+        <li>Words used in the message.</li>
+        <li>Frequency of certain phrases.</li>
+        <li>Whether the sender is known or unfamiliar.</li>
+        <li>Whether the message contains unusual links.</li>
+        <li>Patterns that appear in previously labelled spam messages.</li>
+    </ul>
+
+    <p>
+        These characteristics are examples of features.
+        Features are the pieces of information a model
+        uses when making a prediction.
+    </p>
+    <p>
+        A machine-learning algorithm uses training examples
+        to adjust its internal parameters. The exact
+        mathematical process depends on the algorithm.
+        Eventually, the trained model can use the patterns
+        it has learned to produce a prediction for a new email.
+    </p>
+
+    <p>
+        It is important to understand that the system does
+        not necessarily understand the meaning of a message
+        in the same way a human reader does. It may be
+        identifying statistical relationships between
+        the information it receives and the labels it
+        was trained to predict.
+    </p>
+
+    <h2>4. A small experiment you can understand</h2>
+
+    <p>
+        Let's construct a deliberately simple scoring system.
+        This is a teaching exercise, not a real trained AI model.
+    </p>
+
+    <p>
+        Suppose we decide to examine three signals:
+    </p>
+
+    <ul>
+        <li>Does the message contain the word "prize"?</li>
+        <li>Does it contain the word "claim"?</li>
+        <li>Does it contain the word "urgent"?</li>
+    </ul>
+
+    <p>
+        For this demonstration, we give one point for each
+        signal found.
+    </p>
+
+    <p>
+        Our simple rule is:
+    </p>
+
+    <div style="background:#eaf3fb; padding:20px; border-radius:8px; margin:20px 0;">
+        <h3>Illustrative scoring rule</h3>
+        <p><strong>0–1 points:</strong> Predict legitimate.</p>
+        <p><strong>2–3 points:</strong> Predict spam.</p>
+        <p>
+            This threshold is chosen for the experiment.
+            It is not a universal rule for detecting spam.
+        </p>
+    </div>
+
+    <p>
+        Now examine three new messages:
+    </p>
+
+    <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; margin:20px 0;">
+        <thead>
+            <tr style="background:#10243e; color:white;">
+                <th style="padding:12px; text-align:left;">Message</th>
+                <th style="padding:12px;">Points</th>
+                <th style="padding:12px;">Prediction</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Urgent! Claim your prize.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">3</td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Spam</td>
+            </tr>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Please review your lecture notes.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">0</td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Legitimate</td>
+            </tr>
+            <tr>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">
+                    Your prize-winning research has been accepted.
+                </td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">1</td>
+                <td style="padding:12px; border-bottom:1px solid #ddd;">Legitimate</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p>
+        The third message demonstrates why context matters.
+        It contains the word "prize", but it is a legitimate
+        research announcement.
+    </p>
+
+    <p>
+        A system that depends on a few keywords may make
+        poor decisions. More sophisticated models can
+        examine more complex patterns, but they can still
+        make mistakes.
+    </p>
+
+    <h2>5. Why must we test a model with new information?</h2>
+
+    <p>
+        Imagine preparing for an examination by memorizing
+        the exact questions and answers that appeared in
+        previous tests.
+    </p>
+
+    <p>
+        You might perform extremely well if the same
+        questions appear again. But what happens when
+        the examiner changes the questions?
+    </p>
+
+    <p>
+        This is similar to a problem called overfitting
+        in machine learning.
+    </p>
+    <p>
+        Overfitting happens when a model learns the training
+        examples too closely, including details that do not
+        represent useful general patterns. It may perform
+        very well on familiar data but poorly on new data.
+    </p>
+
+    <p>
+        To investigate this problem, developers normally
+        separate data into different groups:
+    </p>
+
+    <ul>
+        <li>
+            <strong>Training data:</strong> Used to develop
+            the model and learn its parameters.
+        </li>
+        <li>
+            <strong>Validation data:</strong> Used during
+            development to compare approaches and tune
+            settings.
+        </li>
+        <li>
+            <strong>Test data:</strong> Used to evaluate
+            the final model on examples not used for
+            training or model selection.
+        </li>
+    </ul>
+
+    <p>
+        The purpose is to find out whether the model
+        can generalize: perform reasonably well on
+        information it has not previously encountered.
+    </p>
+
+    <h2>6. How can a model be wrong even when its accuracy is high?</h2>
+
+    <p>
+        Accuracy is the proportion of predictions that
+        are correct.
+    </p>
+
+    <p>
+        Suppose a system examines 100 emails and correctly
+        classifies 90 of them.
+    </p>
+
+    <p>
+        Its accuracy is:
+    </p>
+
+    <div style="background:#eaf3fb; padding:20px; border-radius:8px; margin:20px 0; text-align:center;">
+        <p><strong>Accuracy = Correct predictions ÷ Total predictions</strong></p>
+        <p><strong>Accuracy = 90 ÷ 100 = 90%</strong></p>
+    </div>
+
+    <p>
+        Ninety percent sounds impressive. However,
+        we still need to ask what happened to the
+        remaining ten emails.
+    </p>
+
+    <p>
+        Did the system accidentally block important
+        messages? Did it allow dangerous messages
+        into the inbox?
+    </p>
+
+    <p>
+        These errors do not have identical consequences.
+        A system's usefulness depends on the problem
+        being solved and the cost of its mistakes.
+    </p>
+
+    <p>
+        In machine learning, other measures such as
+        precision and recall can help explain performance.
+    </p>
+
+    <ul>
+        <li>
+            <strong>Precision:</strong> Of the messages
+            predicted to be spam, how many really were spam?
+        </li>
+        <li>
+            <strong>Recall:</strong> Of all the actual spam
+            messages, how many did the system successfully identify?
+        </li>
+    </ul>
+
+    <p>
+        The best balance depends on the application.
+        In a medical screening system, for example,
+        missing a serious condition may have different
+        consequences from incorrectly flagging a healthy
+        person for further testing.
+    </p>
+
+    <h2>7. What happens when the training data is biased?</h2>
+
+    <p>
+        Imagine training a system to recognize different
+        types of plants using photographs collected
+        almost entirely in bright sunlight.
+    </p>
+
+    <p>
+        It may perform well on similar photographs but
+        struggle with images taken in shade, under
+        different lighting conditions or using
+        different cameras.
+    </p>
+
+    <p>
+        The problem is not necessarily that the algorithm
+        is mathematically broken. The examples may not
+        adequately represent the conditions in which
+        the system will be used.
+    </p>
+
+    <p>
+        This is why data quality, diversity, relevance
+        and representation matter.
+    </p>
+
+    <p>
+        In applications affecting people, poorly
+        represented groups may experience worse
+        outcomes. Developers must therefore examine
+        performance across relevant populations and
+        conditions, not just calculate one overall
+        accuracy score.
+    </p>
+
+    <h2>8. A practical exercise: Think like an AI evaluator</h2>
+    <p>
+        Try the following exercise without using an AI
+        assistant. Read each message and decide whether
+        the simple scoring rule from section four
+        would classify it correctly.
+    </p>
+
+    <ol>
+        <li>
+            "Urgent: your examination registration is closing today."
+        </li>
+        <li>
+            "Claim your prize now. You have been selected!"
+        </li>
+        <li>
+            "The research team has published its prize-winning findings."
+        </li>
+        <li>
+            "Your university account requires verification."
+        </li>
+    </ol>
+
+    <p>
+        Count the signals in each message:
+        "prize", "claim" and "urgent".
+        Remember that two or more points produce
+        a spam prediction in our demonstration.
+    </p>
+
+    <p>
+        Then ask yourself:
+    </p>
+
+    <ul>
+        <li>Could a legitimate message be wrongly blocked?</li>
+        <li>Could a deceptive message avoid detection?</li>
+        <li>Are three keywords enough to understand context?</li>
+        <li>What additional information could improve the system?</li>
+    </ul>
+
+    <p>
+        The important lesson is not to memorize the
+        scoring rule. It is to understand how a decision
+        system can succeed, fail and be improved.
+    </p>
+
+    <h2>9. What this teaches us about modern AI</h2>
+
+    <p>
+        Modern AI systems can be far more sophisticated
+        than the simple example in this article. Some use
+        neural networks with many layers and millions or
+        billions of adjustable parameters.
+    </p>
+
+    <p>
+        Some systems classify information, others predict
+        numerical values, group similar observations or
+        generate new content.
+    </p>
+
+    <p>
+        Despite these differences, a central question
+        remains: does the system perform reliably on
+        the task and conditions for which it is intended?
+    </p>
+
+    <p>
+        A convincing answer requires more than an
+        impressive demonstration. It requires appropriate
+        testing, careful interpretation and attention
+        to the consequences of errors.
+    </p>
+
+    <h2>Conclusion: The real lesson is learning to question AI</h2>
+
+    <p>
+        Artificial intelligence becomes easier to understand
+        when we examine what happens behind an actual
+        prediction.
+    </p>
+
+    <p>
+        A system receives information, identifies patterns,
+        produces an output and must be evaluated against
+        evidence. The quality of its data and the way it
+        is tested can strongly influence its performance.
+    </p>
+
+    <p>
+        The next time an AI system gives you an answer,
+        do not only ask whether the answer sounds convincing.
+        Ask what evidence supports it, what could make it
+        wrong and whether it has been tested under the
+        conditions in which you intend to use it.
+    </p>
+
+    <p>
+        That is the difference between simply using
+        artificial intelligence and understanding it.
+    </p>
+
+    <h2>Further Reading and Learning</h2>
+
+    <ul>
+        <li>
+            <a href="https://developers.google.com/machine-learning/crash-course"
+               target="_blank" rel="noopener noreferrer">
+                Google for Developers: Machine Learning Crash Course
+            </a>
+        </li>
+        <li>
+            <a href="https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+               target="_blank" rel="noopener noreferrer">
+                Google: What Is Machine Learning?
+            </a>
+        </li>
+        <li>
+            <a href="https://www.ibm.com/think/topics/overfitting"
+               target="_blank" rel="noopener noreferrer">
+                IBM: Understanding Overfitting
+            </a>
+        </li>
+        <li>
+            <a href="https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+               target="_blank" rel="noopener noreferrer">
+                NIST: AI Risks and Trustworthiness
+            </a>
+        </li>
+    </ul>
+    <p>
+        <strong>Editorial note:</strong>
+        The email experiment in this article is an
+        illustrative teaching model. It is not a
+        benchmark or a claim about the internal
+        operation of any particular commercial
+        spam-filtering system.
+    </p>
+
+    <p>
+        <a href="index.html">← Return to homepage</a>
+    </p>
+
+</div>
+
+</section>
+
+<footer class="site-footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>MY AWESOME WEBSITE</h3>
+            <p>Technology • Science • Education</p>
+            <p>Discover. Learn. Innovate.</p>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="about.html">About Us</a></p>
+            <p><a href="contact.html">Contact Us</a></p>
+        </div>
+
+        <div>
+            <h3>Information</h3>
+            <p><a href="privacy-policy.html">Privacy Policy</a></p>
+            <p><a href="terms.html">Terms and Conditions</a></p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© My Awesome Website. All rights reserved.</p>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
